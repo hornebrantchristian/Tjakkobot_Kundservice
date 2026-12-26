@@ -1,0 +1,6 @@
+{
+  "name": "Tjåkko Shoes & Adventure",
+  "description": "AI-powered storefront assistant and return portal for Tjåkko Shoes & Adventure (tjakko.se), integrated with Shopify order and inventory status.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

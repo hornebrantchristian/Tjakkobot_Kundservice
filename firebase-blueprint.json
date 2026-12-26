@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "ShopifyConfig": {
+      "title": "ShopifyConfig",
+      "description": "Configuration settings for live Shopify integration",
+      "type": "object",
+      "properties": {
+        "storeDomain": { "type": "string" },
+        "adminAccessToken": { "type": "string" },
+        "storefrontAccessToken": { "type": "string" },
+        "isLive": { "type": "boolean" },
+        "widgetTitle": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "greetingMessage": { "type": "string" },
+        "returnflowsUrl": { "type": "string" },
+        "productFetchMethod": { "type": "string", "enum": ["public_feed", "storefront_api"] }
+      },
+      "required": ["storeDomain", "adminAccessToken", "storefrontAccessToken", "isLive"]
+    },
+    "EmailAccountConfig": {
+      "title": "EmailAccountConfig",
+      "description": "Loopia IMAP and SMTP configuration for email customer service",
+      "type": "object",
+      "properties": {
+        "imapHost": { "type": "string" },
+        "imapPort": { "type": "integer" },
+        "smtpHost": { "type": "string" },
+        "smtpPort": { "type": "integer" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "lastStatus": { "type": "string", "enum": ["not_configured", "connecting", "connected", "error"] },
+        "lastError": { "type": "string" },
+        "lastCheckedAt": { "type": "string" }
+      },
+      "required": ["imapHost", "imapPort", "smtpHost", "smtpPort", "username"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order data synchronized from Shopify",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "customerName": { "type": "string" },
+        "items": {
+          "type": "array",
+          "description": "List of items in the order"
+        },
+        "status": { "type": "string", "enum": ["Behandlas", "Skickad", "Levererad", "Annan"] },
+        "shippingLocation": { "type": "string", "enum": ["TJÅKKO", "Fjärrlager"] },
+        "trackingNumber": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["orderNumber", "email", "customerName", "items", "status", "shippingLocation", "createdAt"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Customer return and exchange requests",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "customerName": { "type": "string" },
+        "items": { "type": "array" },
+        "status": { "type": "string", "enum": ["Skapad", "Mottagen och granskas", "Godkänd", "Paket Mottaget", "Återbetald", "Byte Skickat"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "orderNumber", "email", "customerName", "items", "status", "createdAt"]
+    },
+    "FAQEntry": {
+      "title": "FAQEntry",
+      "description": "FAQ questions and answers for customer service help base",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "question", "answer", "category"]
+    },
+    "PolicyText": {
+      "title": "PolicyText",
+      "description": "Official company policies used by AI to draft replies",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "category"]
+    },
+    "HistoricalReply": {
+      "title": "HistoricalReply",
+      "description": "Pre-approved historical replies for AI matching",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerQuery": { "type": "string" },
+        "approvedReply": { "type": "string" },
+        "language": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "customerQuery", "approvedReply", "language", "category"]
+    },
+    "MailThread": {
+      "title": "MailThread",
+      "description": "Inbound customer email thread records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "externalSender": { "type": "string" },
+        "customerName": { "type": "string" },
+        "language": { "type": "string" },
+        "category": { "type": "string" },
+        "sentiment": { "type": "string" },
+        "status": { "type": "string", "enum": ["unread", "read", "needs_review", "drafted", "approved", "replied", "ignored", "manual"] },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high"] },
+        "lastMessageAt": { "type": "string" },
+        "requiresHumanReview": { "type": "boolean" },
+        "humanReviewReason": { "type": "string" },
+        "suggestedTags": { "type": "array" },
+        "shortInternalSummary": { "type": "string" },
+        "policySourcesUsed": { "type": "array" },
+        "historicalExamplesUsed": { "type": "array" },
+        "needsOrderLookup": { "type": "boolean" },
+        "orderNumber": { "type": "string" },
+        "confidence": { "type": "number" }
+      },
+      "required": ["id", "subject", "externalSender", "customerName", "status", "urgency", "lastMessageAt", "requiresHumanReview"]
+    },
+    "EmailMessage": {
+      "title": "EmailMessage",
+      "description": "Individual messages in a specific email thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "threadId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "sender": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "threadId", "role", "sender", "content", "timestamp"]
+    },
+    "EmailDraft": {
+      "title": "EmailDraft",
+      "description": "AI-generated replies pending operator approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "threadId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "sent"] },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string" },
+        "versions": { "type": "array" }
+      },
+      "required": ["id", "threadId", "content", "createdAt", "updatedAt", "status", "versions"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Operators actions and systems logging",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "threadId": { "type": "string" },
+        "action": { "type": "string" },
+        "operator": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "action", "operator", "details"]
+    },
+    "InternalNote": {
+      "title": "InternalNote",
+      "description": "Internal staff notes and comments attached to an email thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "threadId": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "threadId", "content", "author", "createdAt"]
+    },
+    "ChatHandover": {
+      "title": "ChatHandover",
+      "description": "Live chatbot handover requests and agent conversations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "summary": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active", "resolved"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "lastMessageAt": { "type": "string" },
+        "assignedAgent": { "type": "string" },
+        "messages": { "type": "array" }
+      },
+      "required": ["id", "customerName", "summary", "status", "createdAt", "updatedAt", "messages"]
+    }
+  },
+  "firestore": {
+    "chat_handovers/{handoverId}": {
+      "schema": "ChatHandover",
+      "description": "Live agent chat handovers from AI customer support chatbot"
+    },
+    "shopify_config/{docId}": {
+      "schema": "ShopifyConfig",
+      "description": "Single document holding the active Shopify configuration"
+    },
+    "email_config/{docId}": {
+      "schema": "EmailAccountConfig",
+      "description": "Single document holding the IMAP/SMTP server connection settings"
+    },
+    "orders/{orderNumber}": {
+      "schema": "Order",
+      "description": "List of active shop orders synchronized from Shopify or local"
+    },
+    "returns/{returnId}": {
+      "schema": "ReturnRequest",
+      "description": "Customer return/exchange submissions"
+    },
+    "faq_entries/{faqId}": {
+      "schema": "FAQEntry",
+      "description": "Editable support FAQs"
+    },
+    "policy_texts/{policyId}": {
+      "schema": "PolicyText",
+      "description": "Official shop policies"
+    },
+    "historical_replies/{replyId}": {
+      "schema": "HistoricalReply",
+      "description": "Perfect reply history for contextual suggestions"
+    },
+    "mail_threads/{threadId}": {
+      "schema": "MailThread",
+      "description": "Inbound customer thread tickets"
+    },
+    "email_messages/{messageId}": {
+      "schema": "EmailMessage",
+      "description": "Conversational messages mapped under customer threads"
+    },
+    "email_drafts/{draftId}": {
+      "schema": "EmailDraft",
+      "description": "Reply drafts compiled by AI assistant"
+    },
+    "audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "History logs of manual decisions or edits"
+    },
+    "internal_notes/{noteId}": {
+      "schema": "InternalNote",
+      "description": "Internal staff comments and notes attached to email threads"
+    }
+  }
+}

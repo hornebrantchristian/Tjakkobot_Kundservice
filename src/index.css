@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-natural-primary: #5a5a40;
+  --color-natural-primary-hover: #4a4a35;
+  --color-natural-bg: #fdfdfb;
+  --color-natural-card: #f5f5f0;
+  --color-natural-aside: #f9f9f6;
+  --color-natural-border: #e5e5da;
+  --color-natural-border-muted: #dcdccf;
+  --color-natural-text-dark: #33332d;
+  --color-natural-text-heading: #4a4a35;
+  --color-natural-text-muted: #8c8c73;
+  --color-natural-text-secondary: #6b6b55;
+}
+
+/* Custom scrollbar to keep layout premium */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
